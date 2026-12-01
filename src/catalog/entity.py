@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Dict
+from typing import Any
 
 from .exceptions import InvalidEntityError
 
@@ -64,7 +64,7 @@ class Book:
                 "ISBN должен содержать 10 или 13 цифр (дефисы/пробелы допустимы)"
             )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "book_id": self.book_id,
             "title": self.title,
@@ -75,7 +75,7 @@ class Book:
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "Book":
+    def from_dict(cls, data: dict[str, Any]) -> Book:
         return cls(
             book_id=data["book_id"],
             title=data["title"],

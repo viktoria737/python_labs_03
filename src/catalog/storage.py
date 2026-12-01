@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Union
+from typing import Any
 
-from .manager import Catalog
 from .entity import Book
 from .exceptions import (
     CatalogError,
@@ -12,6 +11,7 @@ from .exceptions import (
     InvalidEntityError,
     UnsupportedVersionError,
 )
+from .manager import Catalog
 
 CURRENT_FORMAT_VERSION = 1
 
@@ -25,10 +25,10 @@ def _validate_document(data: Any) -> None:
         raise CorruptedFileError("Отсутствует или некорректно поле items")
 
 
-def save_catalog(catalog: Catalog, path: Union[str, Path]) -> None:
+def save_catalog(catalog: Catalog, path: str | Path) -> None:
     """Сохраняем каталог в JSON."""
     path = Path(path)
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "format_version": CURRENT_FORMAT_VERSION,
         "items": [book.to_dict() for book in catalog],
     }
@@ -43,13 +43,15 @@ def save_catalog(catalog: Catalog, path: Union[str, Path]) -> None:
         raise CorruptedFileError(f"Не удалось сохранить файл: {e}")
 
 
-def load_catalog(path: Union[str, Path]) -> Catalog:
+def load_catalog(path: str | Path) -> Catalog:
     """Загружаем каталог из JSON."""
     path = Path(path)
     try:
         raw = path.read_text(encoding="utf-8")
     except OSError as e:
         raise CorruptedFileError(f"Не удалось прочитать файл: {e}")
+    if not raw.strip():
+        raise CorruptedFileError("Файл пустой")
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as e:

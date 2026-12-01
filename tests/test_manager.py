@@ -1,8 +1,8 @@
 import pytest
 
-from catalog.manager import Catalog
 from catalog.entity import Book
 from catalog.exceptions import DuplicateIdError, NotFoundError
+from catalog.manager import Catalog
 
 
 def _book(bid="b1", title="Книга", category="Роман", year=2000,

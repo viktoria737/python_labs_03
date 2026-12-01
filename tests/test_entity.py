@@ -3,14 +3,14 @@ import pytest
 from catalog.entity import Book
 from catalog.exceptions import InvalidEntityError
 
-VALID = dict(
-    book_id="b1",
-    title="Война и мир",
-    category="Роман",
-    year=1869,
-    author="Л. Толстой",
-    isbn="978-5-17-090123-4",
-)
+VALID = {
+    "book_id": "b1",
+    "title": "Война и мир",
+    "category": "Роман",
+    "year": 1869,
+    "author": "Л. Толстой",
+    "isbn": "978-5-17-090123-4",
+}
 
 
 def test_valid_book_creation():

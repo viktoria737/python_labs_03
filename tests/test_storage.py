@@ -3,13 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from catalog.manager import Catalog
 from catalog.entity import Book
 from catalog.exceptions import (
     CorruptedFileError,
     InvalidEntityError,
     UnsupportedVersionError,
 )
+from catalog.manager import Catalog
 from catalog.storage import CURRENT_FORMAT_VERSION, load_catalog, save_catalog
 
 
@@ -82,4 +82,11 @@ def test_duplicate_in_file_rejected(tmp_path: Path):
     payload = {"format_version": CURRENT_FORMAT_VERSION, "items": [item, item]}
     p.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(InvalidEntityError):
+        load_catalog(p)
+
+def test_empty_file_rejected(tmp_path: Path):
+    p = tmp_path / "empty.json"
+    p.write_text("", encoding="utf-8")
+
+    with pytest.raises(CorruptedFileError):
         load_catalog(p)

@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/catalog/1.py
+src/catalog/__init__.py
+src/catalog/entity.py
+src/catalog/exceptions.py
+src/catalog/manager.py
+src/catalog/storage.py
+src/lab_catalog.egg-info/PKG-INFO
+src/lab_catalog.egg-info/SOURCES.txt
+src/lab_catalog.egg-info/dependency_links.txt
+src/lab_catalog.egg-info/requires.txt
+src/lab_catalog.egg-info/top_level.txt
+tests/test_entity.py
+tests/test_manager.py
+tests/test_storage.py

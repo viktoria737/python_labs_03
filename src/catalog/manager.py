@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Iterator, List
+from collections.abc import Iterator
 
 from .entity import Book
 from .exceptions import DuplicateIdError, InvalidEntityError, NotFoundError
@@ -28,11 +28,11 @@ class Catalog:
             raise NotFoundError(f"Объект с ID '{item_id}' не найден")
         del self._items[item_id]
 
-    def find_by_category(self, category: str) -> List[Book]:
+    def find_by_category(self, category: str) -> list[Book]:
         target = category.strip().lower()
         return [b for b in self._items.values() if b.category.lower() == target]
 
-    def find_by_name(self, query: str) -> List[Book]:
+    def find_by_name(self, query: str) -> list[Book]:
         q = query.strip().lower()
         if not q:
             return []
@@ -42,11 +42,10 @@ class Catalog:
         return len(self._items)
 
     def __iter__(self) -> Iterator[Book]:
-        for book in self._items.values():
-            yield book
+        yield from self._items.values()
 
     def __contains__(self, item_id: object) -> bool:
         return isinstance(item_id, str) and item_id in self._items
 
-    def all_items(self) -> List[Book]:
+    def all_items(self) -> list[Book]:
         return list(self._items.values())

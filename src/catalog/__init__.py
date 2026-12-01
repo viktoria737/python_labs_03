@@ -1,5 +1,4 @@
 from .entity import Book
-from .manager import Catalog
 from .exceptions import (
     CatalogError,
     CorruptedFileError,
@@ -8,9 +7,11 @@ from .exceptions import (
     NotFoundError,
     UnsupportedVersionError,
 )
+from .manager import Catalog
 from .storage import CURRENT_FORMAT_VERSION, load_catalog, save_catalog
 
 __all__ = [
+    "CURRENT_FORMAT_VERSION",
     "Book",
     "Catalog",
     "CatalogError",
@@ -19,7 +20,6 @@ __all__ = [
     "InvalidEntityError",
     "NotFoundError",
     "UnsupportedVersionError",
-    "CURRENT_FORMAT_VERSION",
-    "save_catalog",
     "load_catalog",
+    "save_catalog",
 ]
